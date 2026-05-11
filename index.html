@@ -6,830 +6,352 @@
 <title>Agentic AI · Daily Learning Plan</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400;600&display=swap');
-
   :root {
-    --bg: #070710;
-    --bg2: #0C0C1A;
-    --bg3: #0E0E1C;
-    --bg4: #14142A;
-    --border: #1C1C30;
-    --border2: #2A2A3E;
-    --text: #E2DDD4;
-    --text2: #A0A0B0;
-    --text3: #6A6A7A;
-    --text4: #444;
-    --cyan: #00E5FF;
-    --purple: #A78BFA;
-    --green: #34D399;
-    --pink: #F472B6;
-    --yellow: #FBBF24;
+    --bg:#070710;--bg2:#0C0C1A;--bg3:#0E0E1C;--bg4:#14142A;
+    --border:#1C1C30;--border2:#2A2A3E;
+    --text:#E2DDD4;--text2:#A0A0B0;--text3:#6A6A7A;--text4:#444;
+    --cyan:#00E5FF;--purple:#A78BFA;--green:#34D399;--pink:#F472B6;--yellow:#FBBF24;
   }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Playfair Display',Georgia,serif;background:var(--bg);color:var(--text);min-height:100vh;}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* LOGIN */
+  #loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+  .login-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:40px 36px;max-width:420px;width:100%;text-align:center;}
+  .login-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:4px;color:var(--purple);margin-bottom:16px;}
+  .login-box h1{font-size:28px;font-weight:400;color:#F0EBE0;margin-bottom:8px;}
+  .login-box h1 em{color:var(--cyan);font-style:italic;}
+  .login-box p{color:var(--text3);font-size:13px;font-family:'JetBrains Mono',monospace;line-height:1.6;margin-bottom:28px;}
+  .login-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--text3);text-align:left;display:block;margin-bottom:8px;}
+  .login-input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:12px 16px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:14px;outline:none;transition:border-color 0.2s;margin-bottom:12px;}
+  .login-input:focus{border-color:var(--cyan);}
+  .login-btn{width:100%;background:var(--cyan);color:#070710;border:none;border-radius:8px;padding:13px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:2px;cursor:pointer;transition:opacity 0.2s;}
+  .login-btn:hover{opacity:0.85;}
+  .login-btn:disabled{opacity:0.4;cursor:not-allowed;}
+  .login-hint{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text4);margin-top:16px;line-height:1.7;}
+  .login-error{font-family:'JetBrains Mono',monospace;font-size:12px;color:#F87171;margin-top:10px;display:none;}
 
-  body {
-    font-family: 'Playfair Display', Georgia, serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    font-size: 15px;
-  }
+  /* APP */
+  #app{display:none;}
+  .header{background:var(--bg2);border-bottom:1px solid var(--border);padding:20px 20px 16px;}
+  .header-inner{max-width:920px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:4px;color:var(--purple);margin-bottom:6px;}
+  .header h1{font-size:clamp(20px,4vw,32px);font-weight:400;color:#F0EBE0;margin-bottom:4px;}
+  .header h1 em{color:var(--cyan);font-style:italic;}
+  .header p{color:var(--text3);font-size:12px;font-family:'JetBrains Mono',monospace;}
+  .header-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+  .user-badge{background:var(--bg4);border:1px solid var(--border2);border-radius:6px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);}
+  .sync-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;}
+  .sync-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;}
+  .syncing .sync-dot{background:var(--yellow);}
+  .syncing .sync-label{color:var(--yellow);}
+  .synced .sync-dot{background:var(--green);}
+  .synced .sync-label{color:var(--green);}
+  .sync-error .sync-dot{background:#F87171;}
+  .sync-error .sync-label{color:#F87171;}
+  .logout-btn{background:transparent;border:1px solid var(--border);border-radius:5px;color:var(--text4);font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 10px;cursor:pointer;letter-spacing:1px;transition:all 0.2s;}
+  .logout-btn:hover{border-color:var(--border2);color:var(--text3);}
 
-  a { color: inherit; }
+  .legend-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:8px 20px;}
+  .legend-inner{max-width:920px;margin:0 auto;display:flex;gap:16px;flex-wrap:wrap;}
+  .legend-item{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:1px;}
+  .legend-dot{width:8px;height:8px;border-radius:2px;}
 
-  /* ── Header ── */
-  .header {
-    background: var(--bg2);
-    border-bottom: 1px solid var(--border);
-    padding: 24px 20px 18px;
-  }
-  .header-inner { max-width: 920px; margin: 0 auto; }
-  .eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 4px;
-    color: var(--purple);
-    margin-bottom: 8px;
-    text-transform: uppercase;
-  }
-  .header h1 {
-    font-size: clamp(22px, 5vw, 36px);
-    font-weight: 400;
-    color: #F0EBE0;
-    margin-bottom: 6px;
-  }
-  .header h1 em { color: var(--cyan); font-style: italic; }
-  .header p { color: var(--text3); font-size: 13px; font-family: 'JetBrains Mono', monospace; }
-  .legend {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-top: 14px;
-  }
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: var(--text3);
-    letter-spacing: 1px;
-  }
-  .legend-dot { width: 8px; height: 8px; border-radius: 2px; }
+  .prog-bar-wrap{background:var(--bg2);border-bottom:1px solid var(--border);padding:8px 20px;}
+  .prog-inner{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:12px;}
+  .prog-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3);white-space:nowrap;}
+  .prog-track{flex:1;height:4px;background:#1A1A2E;border-radius:4px;overflow:hidden;}
+  .prog-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));border-radius:4px;transition:width 0.4s;}
+  .prog-pct{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);white-space:nowrap;}
 
-  /* ── Layout ── */
-  .layout {
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 20px 16px;
-    display: grid;
-    grid-template-columns: 210px 1fr;
-    gap: 20px;
-    align-items: start;
-  }
-  @media (max-width: 680px) {
-    .layout { grid-template-columns: 1fr; }
-    .sidebar { display: flex; flex-direction: row; overflow-x: auto; gap: 8px; padding-bottom: 4px; }
-    .week-group { min-width: max-content; }
-  }
+  .layout{max-width:920px;margin:0 auto;padding:20px 16px;display:grid;grid-template-columns:210px 1fr;gap:20px;align-items:start;}
+  @media(max-width:680px){.layout{grid-template-columns:1fr;}.sidebar{display:flex;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px;}.week-group{min-width:max-content;}}
 
-  /* ── Sidebar ── */
-  .week-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 3px;
-    color: var(--cyan);
-    padding: 0 4px;
-    margin-bottom: 8px;
-  }
-  .week-label.w2 { color: var(--purple); }
-  .week-group { margin-bottom: 16px; }
-  .day-btn {
-    display: block;
-    width: 100%;
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-    cursor: pointer;
-    text-align: left;
-    color: var(--text);
-    margin-bottom: 4px;
-    transition: all 0.15s;
-  }
-  .day-btn:hover { border-color: var(--border2); }
-  .day-btn.active-w1 { background: #14142A; border-color: rgba(0,229,255,0.33); }
-  .day-btn.active-w2 { background: #1A1228; border-color: rgba(167,139,250,0.33); }
-  .day-btn-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 4px;
-  }
-  .day-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 1px;
-    color: var(--text4);
-  }
-  .day-btn.active-w1 .day-num { color: var(--cyan); }
-  .day-btn.active-w2 .day-num { color: var(--purple); }
-  .day-check { font-size: 12px; color: var(--green); }
-  .day-title-short {
-    font-size: 12px;
-    color: var(--text3);
-    line-height: 1.3;
-  }
-  .day-btn.active-w1 .day-title-short,
-  .day-btn.active-w2 .day-title-short { color: var(--text); }
-  .progress-bar {
-    margin-top: 6px;
-    height: 2px;
-    background: #1A1A2E;
-    border-radius: 2px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    border-radius: 2px;
-    transition: width 0.3s;
-  }
-  .progress-fill.w1 { background: var(--cyan); }
-  .progress-fill.w2 { background: var(--purple); }
+  .week-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--cyan);padding:0 4px;margin-bottom:8px;}
+  .week-label.w2{color:var(--purple);}
+  .week-group{margin-bottom:16px;}
+  .day-btn{display:block;width:100%;background:transparent;border:1px solid var(--border);border-radius:8px;padding:10px 12px;cursor:pointer;text-align:left;color:var(--text);margin-bottom:4px;transition:all 0.15s;}
+  .day-btn:hover{border-color:var(--border2);}
+  .day-btn.aw1{background:#14142A;border-color:rgba(0,229,255,.33);}
+  .day-btn.aw2{background:#1A1228;border-color:rgba(167,139,250,.33);}
+  .day-btn-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+  .day-num{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--text4);}
+  .aw1 .day-num{color:var(--cyan);}.aw2 .day-num{color:var(--purple);}
+  .day-check{font-size:12px;color:var(--green);}
+  .day-short{font-size:12px;color:var(--text3);line-height:1.3;}
+  .aw1 .day-short,.aw2 .day-short{color:var(--text);}
+  .pb{margin-top:6px;height:2px;background:#1A1A2E;border-radius:2px;overflow:hidden;}
+  .pf{height:100%;border-radius:2px;transition:width .3s;}
+  .pf.w1{background:var(--cyan);}.pf.w2{background:var(--purple);}
 
-  /* ── Main panel ── */
-  .card {
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px;
-    margin-bottom: 14px;
-  }
-  .day-header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 0;
-  }
-  .day-meta {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 3px;
-    color: var(--cyan);
-    margin-bottom: 6px;
-  }
-  .day-meta.w2 { color: var(--purple); }
-  .day-title {
-    font-size: 20px;
-    font-weight: 400;
-    color: #F0EBE0;
-    line-height: 1.3;
-    margin-bottom: 8px;
-  }
-  .day-goal { color: var(--text3); font-size: 13px; line-height: 1.5; font-family: 'JetBrains Mono', monospace; }
-  .day-goal span { color: var(--text2); }
+  .card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:14px;}
+  .day-meta{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--cyan);margin-bottom:6px;}
+  .day-meta.w2{color:var(--purple);}
+  .day-title{font-size:20px;font-weight:400;color:#F0EBE0;line-height:1.3;margin-bottom:8px;}
+  .day-goal{color:var(--text3);font-size:13px;line-height:1.5;font-family:'JetBrains Mono',monospace;}
+  .day-goal span{color:var(--text2);}
+  .dht{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;}
+  .done-btn{background:transparent;border:1px solid var(--border2);color:var(--text4);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:12px;font-family:'JetBrains Mono',monospace;letter-spacing:1px;white-space:nowrap;transition:all 0.2s;flex-shrink:0;}
+  .done-btn.done{background:rgba(52,211,153,.13);border-color:var(--green);color:var(--green);}
 
-  .done-btn {
-    background: transparent;
-    border: 1px solid var(--border2);
-    color: var(--text4);
-    border-radius: 8px;
-    padding: 8px 14px;
-    cursor: pointer;
-    font-size: 12px;
-    font-family: 'JetBrains Mono', monospace;
-    letter-spacing: 1px;
-    white-space: nowrap;
-    transition: all 0.2s;
-    flex-shrink: 0;
-  }
-  .done-btn.done {
-    background: rgba(52,211,153,0.13);
-    border-color: var(--green);
-    color: var(--green);
-  }
+  .tasks{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+  .tc{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px;transition:opacity 0.2s;display:flex;gap:12px;align-items:flex-start;}
+  .tc.chk{opacity:.55;}
+  .chk-btn{width:22px;height:22px;border-radius:5px;border:1px solid #333;background:transparent;color:transparent;cursor:pointer;font-size:13px;flex-shrink:0;margin-top:2px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;}
+  .chk-btn.chk{background:rgba(52,211,153,.2);border-color:var(--green);color:var(--green);}
+  .tb{flex:1;min-width:0;}
+  .ttags{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;}
+  .badge{font-family:'JetBrains Mono',monospace;font-size:9px;padding:2px 8px;border-radius:3px;letter-spacing:1px;}
+  .ttime{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text4);}
+  .tmins{font-family:'JetBrains Mono',monospace;font-size:10px;color:#383838;}
+  .tlabel{font-weight:600;color:#D8D4CA;font-size:14px;margin-bottom:4px;}
+  .tc.chk .tlabel{color:var(--text4);}
+  .taction{color:var(--text3);font-size:13px;line-height:1.6;margin-bottom:8px;font-family:'JetBrains Mono',monospace;}
+  .tlink{font-family:'JetBrains Mono',monospace;font-size:11px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;}
+  .tlink:hover{text-decoration:underline;}
+  .tnolink{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text4);}
 
-  /* ── Tasks ── */
-  .tasks { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
-  .task-card {
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px;
-    transition: opacity 0.2s;
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-  }
-  .task-card.checked { opacity: 0.55; }
-  .check-btn {
-    width: 22px;
-    height: 22px;
-    border-radius: 5px;
-    border: 1px solid #333;
-    background: transparent;
-    color: transparent;
-    cursor: pointer;
-    font-size: 13px;
-    flex-shrink: 0;
-    margin-top: 2px;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .check-btn.checked {
-    background: rgba(52,211,153,0.2);
-    border-color: var(--green);
-    color: var(--green);
-  }
-  .task-body { flex: 1; min-width: 0; }
-  .task-tags {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    flex-wrap: wrap;
-    margin-bottom: 6px;
-  }
-  .task-emoji { font-size: 16px; }
-  .type-badge {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    padding: 2px 8px;
-    border-radius: 3px;
-    letter-spacing: 1px;
-  }
-  .task-time {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: var(--text4);
-  }
-  .task-mins {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: #383838;
-  }
-  .task-label {
-    font-weight: 600;
-    color: #D8D4CA;
-    font-size: 14px;
-    margin-bottom: 4px;
-  }
-  .task-card.checked .task-label { color: var(--text4); }
-  .task-action {
-    color: var(--text3);
-    font-size: 13px;
-    line-height: 1.6;
-    margin-bottom: 8px;
-    font-family: 'JetBrains Mono', monospace;
-  }
-  .task-link {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .task-link:hover { text-decoration: underline; }
-  .task-nolink {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--text4);
-  }
+  .th{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--text4);margin-bottom:10px;text-transform:uppercase;}
+  .terms{display:flex;flex-wrap:wrap;gap:8px;}
+  .term{background:var(--bg4);border:1px solid var(--border2);border-radius:4px;padding:4px 10px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#A0A0C0;}
 
-  /* ── Key Terms ── */
-  .terms-header {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: var(--text4);
-    margin-bottom: 10px;
-    text-transform: uppercase;
-  }
-  .terms-list { display: flex; flex-wrap: wrap; gap: 8px; }
-  .term-tag {
-    background: var(--bg4);
-    border: 1px solid var(--border2);
-    border-radius: 4px;
-    padding: 4px 10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: #A0A0C0;
-  }
+  .insight{background:#0A0A16;border:1px solid #1C1C28;border-radius:10px;padding:16px;margin-bottom:14px;}
+  .insight p{color:#9A9A8A;font-size:13px;line-height:1.7;font-style:italic;font-family:'JetBrains Mono',monospace;}
 
-  /* ── Summary ── */
-  .summary-card {
-    background: #0A0A16;
-    border: 1px solid #1C1C28;
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 14px;
-  }
-  .summary-card p {
-    color: #9A9A8A;
-    font-size: 13px;
-    line-height: 1.7;
-    font-style: italic;
-    font-family: 'JetBrains Mono', monospace;
-  }
+  .ready{background:var(--bg3);border:1px dashed var(--border2);border-radius:10px;padding:16px;margin-bottom:14px;}
+  .ready.rev{background:#0A1A0A;border-color:rgba(52,211,153,.4);}
+  .rlabel{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--text4);margin-bottom:8px;text-transform:uppercase;}
+  .ready.rev .rlabel{color:var(--green);}
+  .rq{color:var(--text2);font-size:13px;line-height:1.6;margin-bottom:10px;font-family:'JetBrains Mono',monospace;}
+  .rhint{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text4);}
+  .rhint span{color:var(--cyan);}
+  .ready.rev .rhint span{color:var(--green);}
 
-  /* ── Ready Check ── */
-  .ready-card {
-    background: var(--bg3);
-    border: 1px dashed var(--border2);
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 14px;
-  }
-  .ready-card.review {
-    background: #0A1A0A;
-    border-color: rgba(52,211,153,0.4);
-  }
-  .ready-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: var(--text4);
-    margin-bottom: 8px;
-    text-transform: uppercase;
-  }
-  .ready-card.review .ready-label { color: var(--green); }
-  .ready-q {
-    color: var(--text2);
-    font-size: 13px;
-    line-height: 1.6;
-    margin-bottom: 10px;
-    font-family: 'JetBrains Mono', monospace;
-  }
-  .ready-hint {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--text4);
-  }
-  .ready-hint span { color: var(--cyan); }
-  .ready-card.review .ready-hint span { color: var(--green); }
-
-  /* ── Footer ── */
-  footer {
-    text-align: center;
-    padding: 16px;
-    border-top: 1px solid #141420;
-    color: #2A2A3A;
-    font-size: 10px;
-    letter-spacing: 1px;
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  /* ── Overall progress bar at top ── */
-  .overall-progress {
-    background: var(--bg2);
-    border-bottom: 1px solid var(--border);
-    padding: 10px 20px;
-  }
-  .overall-inner {
-    max-width: 920px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .overall-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: var(--text3);
-    white-space: nowrap;
-  }
-  .overall-bar {
-    flex: 1;
-    height: 4px;
-    background: #1A1A2E;
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .overall-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--cyan), var(--purple));
-    border-radius: 4px;
-    transition: width 0.4s;
-  }
-  .overall-pct {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--cyan);
-    white-space: nowrap;
-  }
+  footer{text-align:center;padding:16px;border-top:1px solid #141420;color:#2A2A3A;font-size:10px;letter-spacing:1px;font-family:'JetBrains Mono',monospace;}
 </style>
 </head>
 <body>
 
-<div class="header">
-  <div class="header-inner">
-    <div class="eyebrow">Phase 1 &amp; 2 · 2h/day · Complete Beginner · Progress Saved Locally</div>
-    <h1>Agentic AI <em>Daily Plan</em></h1>
-    <p>12 structured days · Foundations → Python → LLM APIs → Function Calling</p>
-    <div class="legend">
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-eyebrow">AGENTIC AI · LEARNING PLAN · CROSS-DEVICE SYNC</div>
+    <h1>Your <em>Learning</em><br>Dashboard</h1>
+    <p>Enter your personal key to load your progress.<br>Use the same key on every device to keep everything in sync.</p>
+    <label class="login-label">YOUR PERSONAL KEY</label>
+    <input class="login-input" id="keyInput" type="password" placeholder="e.g.  yourname-2026" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <button class="login-btn" id="loginBtn" onclick="handleLogin()">LOAD MY PROGRESS →</button>
+    <div class="login-error" id="loginError">Could not connect — check your internet and try again.</div>
+    <div class="login-hint">
+      First time? Just type any key and hit the button — your progress space is created automatically.<br><br>
+      ⚠ Remember your key — it's the only way to access your progress across devices.
+    </div>
+  </div>
+</div>
+
+<div id="app">
+  <div class="header">
+    <div class="header-inner">
+      <div>
+        <div class="eyebrow">PHASE 1 &amp; 2 · 2H/DAY · COMPLETE BEGINNER</div>
+        <h1>Agentic AI <em>Daily Plan</em></h1>
+        <p>12 structured days · progress synced across all your devices</p>
+      </div>
+      <div class="header-right">
+        <div class="user-badge">🔑 <span id="userKeyDisplay"></span></div>
+        <div id="syncStatus" class="synced"><span class="sync-dot"></span><span class="sync-label">SYNCED</span></div>
+        <button class="logout-btn" onclick="handleLogout()">SWITCH USER</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend-bar">
+    <div class="legend-inner">
       <div class="legend-item"><div class="legend-dot" style="background:#F472B6"></div>WATCH</div>
       <div class="legend-item"><div class="legend-dot" style="background:#34D399"></div>READ</div>
       <div class="legend-item"><div class="legend-dot" style="background:#00E5FF"></div>CODE</div>
       <div class="legend-item"><div class="legend-dot" style="background:#FBBF24"></div>REFLECT</div>
     </div>
   </div>
-</div>
 
-<div class="overall-progress">
-  <div class="overall-inner">
-    <span class="overall-label">OVERALL PROGRESS</span>
-    <div class="overall-bar"><div class="overall-fill" id="overallFill" style="width:0%"></div></div>
-    <span class="overall-pct" id="overallPct">0%</span>
+  <div class="prog-bar-wrap">
+    <div class="prog-inner">
+      <span class="prog-label">OVERALL PROGRESS</span>
+      <div class="prog-track"><div class="prog-fill" id="overallFill" style="width:0%"></div></div>
+      <span class="prog-pct" id="overallPct">0%</span>
+    </div>
   </div>
-</div>
 
-<div class="layout">
-  <div class="sidebar" id="sidebar"></div>
-  <div id="mainPanel"></div>
+  <div class="layout">
+    <div class="sidebar" id="sidebar"></div>
+    <div id="mainPanel"></div>
+  </div>
+  <footer>AGENTIC AI ROADMAP · PHASE 1+2 · 12 DAYS · 2H/DAY · SYNCED VIA SUPABASE</footer>
 </div>
-
-<footer>AGENTIC AI ROADMAP · PHASE 1 + 2 · 12 DAYS · 2H/DAY · PROGRESS SAVED IN YOUR BROWSER</footer>
 
 <script>
-const PHASE_COLOR = "#00E5FF";
-const ACCENT = "#A78BFA";
-const typeColors = { watch:"#F472B6", read:"#34D399", code:"#00E5FF", reflect:"#FBBF24" };
-const typeLabels = { watch:"WATCH", read:"READ", code:"CODE", reflect:"REFLECT" };
+const SB_URL  = 'https://fgiqacqbbayakuvsrkjs.supabase.co';
+const SB_KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZnaXFhY3FiYmF5YWt1dnNya2pzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1MTMwNjQsImV4cCI6MjA5NDA4OTA2NH0.kEsiQGNSym6Y-avdcZwuFYh84dSjgtyb_ODNZ7cToJk';
+const HEADERS = { 'apikey': SB_KEY, 'Authorization': `Bearer ${SB_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' };
 
-const days = [
-  {
-    day:1, week:1,
-    title:"What is AI — and why does 'agentic' change everything?",
-    titleShort:"What is Agentic AI?",
-    objective:"Build a clear mental model: traditional AI vs. agentic AI. Understand the paradigm shift.",
-    tasks:[
-      {time:"0:00–0:15",mins:15,type:"read",emoji:"📄",label:"Orient yourself",action:"Read this page top to bottom, slowly. No notes yet — just absorb the framing.",resource:"Anthropic: What is Claude? (docs.anthropic.com)",url:"https://docs.anthropic.com/en/docs/intro-to-claude"},
-      {time:"0:15–1:00",mins:45,type:"watch",emoji:"▶",label:"Core explainer",action:"Watch in full. Pause when they show diagrams. Take 3–5 bullet notes on what makes agentic AI different.",resource:"IBM Technology — 'What is Agentic AI?' (YouTube, ~10 min) + 'AI Agents Explained' (~20 min)",url:"https://www.youtube.com/results?search_query=IBM+Technology+what+is+agentic+AI"},
-      {time:"1:00–1:30",mins:30,type:"read",emoji:"📄",label:"The paradigm shift",action:"Read sections 1 and 2 only. Focus on: what problems agentic AI solves that chatbots can't.",resource:"Anthropic: 'Building Effective Agents' — Introduction",url:"https://www.anthropic.com/research/building-effective-agents"},
-      {time:"1:30–2:00",mins:30,type:"reflect",emoji:"✍",label:"Consolidate — your own words",action:"Write 5 sentences answering: (1) What is an AI agent? (2) How is it different from ChatGPT? (3) Name one thing it could do for YOUR business.",resource:"Your own notes — pen & paper or a doc",url:null}
-    ],
-    keyTerms:["AI Agent","Autonomy","LLM","Prompt","Agentic vs. Reactive AI"],
-    summary:"Traditional AI: you ask → it answers. Agentic AI: you give a goal → it figures out the steps, takes actions, and loops until done. The key leap is autonomy.",
-    readyQuestion:"Can you explain to a 10-year-old why an AI agent is more like a contractor than a calculator?"
-  },
-  {
-    day:2, week:1,
-    title:"The anatomy of an AI agent — its 4 core parts",
-    titleShort:"4 Core Agent Parts",
-    objective:"Learn the building blocks: Brain, Tools, Memory, Planning Loop. This is the architecture you'll build later.",
-    tasks:[
-      {time:"0:00–0:45",mins:45,type:"watch",emoji:"▶",label:"Agent architecture deep dive",action:"Watch the first 45 minutes. Draw a diagram on paper of the 4 components as the video explains them.",resource:"Edureka: 'Agentic AI Full Course' — first 45 min (YouTube, free)",url:"https://www.youtube.com/results?search_query=Agentic+AI+Full+Course+Edureka+2025"},
-      {time:"0:45–1:15",mins:30,type:"read",emoji:"📄",label:"LangChain's definition of agents",action:"Read the 'What are AI Agents?' page fully. Focus on the table comparing agent types.",resource:"LangChain Docs: Concepts — Agents",url:"https://python.langchain.com/docs/concepts/agents/"},
-      {time:"1:15–1:45",mins:30,type:"watch",emoji:"▶",label:"Tools & Memory explained",action:"Watch focused on how tools and memory work. Note any terms you don't recognise yet — that's expected.",resource:"YouTube: 'AI Agent Memory Explained' or 'How AI Agents Use Tools'",url:"https://www.youtube.com/results?search_query=AI+agent+memory+and+tools+explained+2024"},
-      {time:"1:45–2:00",mins:15,type:"reflect",emoji:"✍",label:"Label your diagram",action:"Label: LLM Brain, Tool Layer, Memory Types, Planning Loop. Write one real business example next to each part.",resource:"Your notes",url:null}
-    ],
-    keyTerms:["LLM (Brain)","Tool Use","Short-term Memory","Long-term Memory","Planning","Observation"],
-    summary:"An agent = LLM brain + tools it can call + memory to remember + a loop that keeps going until the goal is met. Every agent you'll ever build has these 4 parts.",
-    readyQuestion:"If you were building a customer support agent, what would each of the 4 components do specifically?"
-  },
-  {
-    day:3, week:1,
-    title:"The ReAct Loop — how agents actually think and act",
-    titleShort:"The ReAct Loop",
-    objective:"Deeply understand Reason → Act → Observe → Reason. This is the heartbeat of every agent.",
-    tasks:[
-      {time:"0:00–0:30",mins:30,type:"read",emoji:"📄",label:"ReAct — plain English",action:"Read or watch an explainer. Trace through the example step-by-step with a pencil.",resource:"YouTube: 'ReAct Prompting AI Agents Explained'",url:"https://www.youtube.com/results?search_query=ReAct+prompting+AI+agents+explained"},
-      {time:"0:30–1:15",mins:45,type:"watch",emoji:"▶",label:"See a ReAct agent in action",action:"Watch closely. Pause and write down each Thought / Action / Observation the agent outputs. Notice how it loops.",resource:"YouTube: 'LangChain ReAct Agent Tutorial' or 'ReAct Agent from Scratch'",url:"https://www.youtube.com/results?search_query=LangChain+ReAct+agent+tutorial+from+scratch"},
-      {time:"1:15–1:45",mins:30,type:"read",emoji:"📄",label:"Anthropic on agent loops",action:"Read the 'Agentic Frameworks' section — pay attention to when loops are safe vs. risky.",resource:"Anthropic: 'Building Effective Agents' — Agentic Frameworks section",url:"https://www.anthropic.com/research/building-effective-agents"},
-      {time:"1:45–2:00",mins:15,type:"reflect",emoji:"✍",label:"Trace a loop yourself",action:"Task: 'Book me a flight to Rome.' Write out 4 ReAct steps. Thought / Action / Observation / Thought…",resource:"Your notes",url:null}
-    ],
-    keyTerms:["ReAct","Thought","Action","Observation","Agent Loop","Tool Call","Stopping Condition"],
-    summary:"ReAct = the agent's internal monologue. It thinks about what to do, does it, sees what happened, and thinks again. This loop repeats until done or stuck.",
-    readyQuestion:"Walk me through 3 ReAct steps an agent would take to answer: 'What is the current stock price of Apple, and is it higher than last month?'"
-  },
-  {
-    day:4, week:1,
-    title:"Single vs. Multi-Agent systems",
-    titleShort:"Single vs. Multi-Agent",
-    objective:"Understand when one agent is enough and when you need a team. This shapes every architecture decision.",
-    tasks:[
-      {time:"0:00–0:45",mins:45,type:"watch",emoji:"▶",label:"Multi-agent systems explained",action:"Watch. Notice the roles: Orchestrator, Subagent, Specialist. Draw a diagram of the relationships.",resource:"YouTube: 'Multi Agent System in AI' — Simplilearn",url:"https://www.youtube.com/results?search_query=Multi+Agent+System+AI+Simplilearn+2024"},
-      {time:"0:45–1:15",mins:30,type:"read",emoji:"📄",label:"When to use multi-agent",action:"Read the Anthropic guide multi-agent section. List: 3 cases where one agent is better, 3 where multi-agent wins.",resource:"Anthropic: 'Building Effective Agents' — Multi-agent section",url:"https://www.anthropic.com/research/building-effective-agents"},
-      {time:"1:15–1:45",mins:30,type:"watch",emoji:"▶",label:"CrewAI intro — multi-agent in practice",action:"Just watch — don't code yet. Notice how agents have roles, goals, and backstories.",resource:"YouTube: 'CrewAI Tutorial for Beginners'",url:"https://www.youtube.com/results?search_query=CrewAI+tutorial+beginners+2024+multi+agent"},
-      {time:"1:45–2:00",mins:15,type:"reflect",emoji:"✍",label:"Design a mini multi-agent team",action:"For one business idea: define 3 agents with Name, Role, Goal. What tools would each need?",resource:"Your notes",url:null}
-    ],
-    keyTerms:["Orchestrator Agent","Subagent","Specialist Agent","Agent Network","Task Decomposition","Parallelization"],
-    summary:"One agent = simpler, cheaper, faster. Multi-agent = parallelism, specialization, checks-and-balances. Use multi-agent when tasks are too long or complex for one context window.",
-    readyQuestion:"You want an agent to write a market research report. Would you use 1 agent or multiple? Why? What roles would you assign?"
-  },
-  {
-    day:5, week:1,
-    title:"Tools, Memory & RAG — how agents interact with the world",
-    titleShort:"Tools, Memory & RAG",
-    objective:"Understand the 3 ways agents access external knowledge and take real-world actions.",
-    tasks:[
-      {time:"0:00–0:40",mins:40,type:"watch",emoji:"▶",label:"RAG explained",action:"Watch fully. Sketch the flow: Document → Chunks → Embeddings → Vector DB → Retrieval.",resource:"YouTube: 'Retrieval Augmented Generation (RAG) Explained' — IBM Technology",url:"https://www.youtube.com/results?search_query=RAG+retrieval+augmented+generation+explained+IBM"},
-      {time:"0:40–1:10",mins:30,type:"watch",emoji:"▶",label:"Tool types — APIs, code, browsers",action:"Focus on the taxonomy: web search, calculators, email APIs, database queries, code interpreters. List 5 tools your agent would need.",resource:"YouTube: 'LangChain Tools and Toolkits Explained'",url:"https://www.youtube.com/results?search_query=LangChain+tools+toolkits+explained+agent"},
-      {time:"1:10–1:40",mins:30,type:"read",emoji:"📄",label:"Anthropic on tool use",action:"Read the tool use documentation. Focus on: how you define a tool, what info the model needs to use it.",resource:"Anthropic Docs: Tool Use overview",url:"https://docs.anthropic.com/en/docs/build-with-claude/tool-use"},
-      {time:"1:40–2:00",mins:20,type:"reflect",emoji:"✍",label:"Tool inventory for YOUR agent",action:"Pick your best business idea. List: tools it needs, RAG documents, memory to persist between sessions.",resource:"Your notes",url:null}
-    ],
-    keyTerms:["RAG","Vector Database","Embeddings","Tool Definition","Function Calling","Knowledge Base","Context Window"],
-    summary:"Agents reach beyond their training via: tools (take actions), RAG (retrieve business knowledge), memory (remember past interactions). These three make agents genuinely useful in business.",
-    readyQuestion:"Explain RAG to me like I'm a business owner, not a developer. Why does it matter for a customer support agent?"
-  },
-  {
-    day:6, week:1,
-    title:"Week 1 Review + Business Application Workshop",
-    titleShort:"Week 1 Review",
-    objective:"Consolidate all 5 concepts. Map them to your actual business ideas. Prepare for your knowledge test.",
-    tasks:[
-      {time:"0:00–0:30",mins:30,type:"reflect",emoji:"✍",label:"The Big Picture Diagram",action:"Draw from memory: a complete agent system with all parts from this week. LLM, ReAct Loop, Tools, RAG pipeline, Memory, Orchestrator, Subagents.",resource:"Paper + pen — closed notes first, then check",url:null},
-      {time:"0:30–1:00",mins:30,type:"watch",emoji:"▶",label:"Industry applications",action:"Watch to see how companies deploy agents. Note: which use cases are closest to your business ideas?",resource:"YouTube: 'AI Agents in Business 2025 — Real Use Cases'",url:"https://www.youtube.com/results?search_query=AI+agents+business+use+cases+2025+enterprise"},
-      {time:"1:00–1:30",mins:30,type:"read",emoji:"📄",label:"Agentic design patterns overview",action:"Read the 4 patterns: Reflection, Tool Use, Planning, Multi-Agent. Match each to a real business scenario.",resource:"Anthropic: 'Building Effective Agents' — Design Patterns section",url:"https://www.anthropic.com/research/building-effective-agents"},
-      {time:"1:30–2:00",mins:30,type:"reflect",emoji:"✍",label:"YOUR agent blueprint",action:"Write a 1-page agent design brief for your #1 business idea. What does it do? ReAct steps? Tools? RAG data? Single or multi-agent?",resource:"Your notes — this becomes the spec for what you'll build",url:null}
-    ],
-    keyTerms:["Agent Architecture","Design Patterns","Reflection","Planning","Business ROI","Agent Specification"],
-    summary:"Week 1 complete. You now understand what agentic AI is, how it thinks (ReAct), what it's made of (4 components), how it accesses knowledge (RAG + tools), and when to use multi-agent.",
-    readyQuestion:"You're ready for the Week 1 knowledge test — 10 questions covering Days 1–5. Come back to Claude and say 'Week 1 test, ready.'",
-    isReview:true
-  },
-  {
-    day:7, week:1,
-    title:"REST DAY — Spaced Repetition",
-    titleShort:"Rest Day",
-    objective:"Let the knowledge consolidate. Light review only.",
-    tasks:[
-      {time:"0:00–0:30",mins:30,type:"reflect",emoji:"✍",label:"Flashcard review (optional)",action:"Re-read your week's notes. Test yourself on key terms without looking. This is where long-term retention happens.",resource:"Your notes from Days 1–6",url:null},
-      {time:"0:30–0:45",mins:15,type:"watch",emoji:"▶",label:"Something inspirational",action:"Watch one demo of a real AI agent solving a real business problem. No studying — just inspiration.",resource:"YouTube: search 'AI agent demo 2025'",url:"https://www.youtube.com/results?search_query=AI+agent+demo+business+2025"}
-    ],
-    keyTerms:[],
-    summary:"Rest day. Your brain is consolidating. Don't fight it.",
-    readyQuestion:null,
-    isRest:true
-  },
-  {
-    day:8, week:2,
-    title:"Python for AI — the essentials only",
-    titleShort:"Python Essentials",
-    objective:"Get functional in Python in one day. Focus on the 20% you'll actually use for agents.",
-    tasks:[
-      {time:"0:00–0:45",mins:45,type:"watch",emoji:"▶",label:"Python crash course — AI focus",action:"Watch ONLY: variables, functions, lists, dicts, loops, importing libraries. Skip web dev sections.",resource:"YouTube: 'Python for Beginners — Full Course' (freeCodeCamp) — first 45 min",url:"https://www.youtube.com/results?search_query=Python+for+beginners+freeCodeCamp+full+course"},
-      {time:"0:45–1:30",mins:45,type:"code",emoji:"💻",label:"Code along in Google Colab",action:"Open Google Colab (free, no install). Type out (don't copy-paste) the examples. Write a function that reverses a string.",resource:"Google Colab: colab.research.google.com",url:"https://colab.research.google.com"},
-      {time:"1:30–2:00",mins:30,type:"code",emoji:"💻",label:"JSON — the language of agents",action:"Learn json.loads() and json.dumps(). Write a dict of an agent response and pretty-print it.",resource:"W3Schools: Python JSON tutorial",url:"https://www.w3schools.com/python/python_json.asp"}
-    ],
-    keyTerms:["Variable","Function","Dictionary","List","Import","JSON","String"],
-    summary:"You don't need to master Python — you need to read it, modify it, and run it. Focus on functions and dicts; that's 80% of what you'll do in agent code.",
-    readyQuestion:"Can you write a Python function called `greet_agent` that takes a name and returns 'Hello, [name]! Ready to agent.'?"
-  },
-  {
-    day:9, week:2,
-    title:"Your first LLM API call",
-    titleShort:"First API Call",
-    objective:"Make a real API call to Claude or GPT-4. See the raw machinery of every agent.",
-    tasks:[
-      {time:"0:00–0:20",mins:20,type:"read",emoji:"📄",label:"Get your API key",action:"Sign up for Anthropic Console or OpenAI platform. Get an API key. Set a $5 spending limit — you'll spend ~$0.10 today.",resource:"console.anthropic.com or platform.openai.com",url:"https://console.anthropic.com"},
-      {time:"0:20–1:00",mins:40,type:"code",emoji:"💻",label:"First API call",action:"Follow the quickstart exactly. Then modify: change the system prompt to make the AI respond like a pirate. Then request JSON format.",resource:"Anthropic Quickstart: docs.anthropic.com/en/docs/quickstart",url:"https://docs.anthropic.com/en/docs/quickstart"},
-      {time:"1:00–1:30",mins:30,type:"code",emoji:"💻",label:"Understand the message structure",action:"Experiment: (1) change temperature, (2) add a 2-turn conversation history, (3) set max_tokens to 50 and see it cut off.",resource:"Anthropic API Reference: Messages",url:"https://docs.anthropic.com/en/api/messages"},
-      {time:"1:30–2:00",mins:30,type:"reflect",emoji:"✍",label:"Make it business-relevant",action:"Write a system prompt for a customer support agent for a business you know. Call the API with 3 different customer questions. Evaluate quality.",resource:"Google Colab",url:"https://colab.research.google.com"}
-    ],
-    keyTerms:["API Key","System Prompt","User Message","Temperature","Max Tokens","Response Object","Messages Array"],
-    summary:"You just communicated directly with an LLM. No ChatGPT wrapper — raw API. The system prompt is where you define your agent's personality, role, and constraints.",
-    readyQuestion:"What does `temperature=0` vs `temperature=1` do to LLM outputs? When would you use each for an agent?"
-  },
-  {
-    day:10, week:2,
-    title:"Prompt Engineering for agents",
-    titleShort:"Prompt Engineering",
-    objective:"Learn the techniques that make agents reliable, not random. The highest-leverage skill in agent development.",
-    tasks:[
-      {time:"0:00–0:45",mins:45,type:"watch",emoji:"▶",label:"Prompt engineering fundamentals",action:"Watch this free DeepLearning course. Do the exercises in Colab. Focus on: chain-of-thought, few-shot examples, output formatting.",resource:"DeepLearning.AI: 'ChatGPT Prompt Engineering for Developers' (free, first half)",url:"https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/"},
-      {time:"0:45–1:15",mins:30,type:"read",emoji:"📄",label:"Claude-specific prompt techniques",action:"Read the XML structuring section. Claude responds significantly better to XML tags. Practice rewriting a prompt with XML structure.",resource:"Anthropic: Prompt Engineering Overview",url:"https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"},
-      {time:"1:15–1:45",mins:30,type:"code",emoji:"💻",label:"Build a chain-of-thought prompt",action:"In Colab: write a prompt that makes the LLM show its reasoning step-by-step. Compare output with and without CoT instruction.",resource:"Google Colab + Anthropic API",url:"https://colab.research.google.com"},
-      {time:"1:45–2:00",mins:15,type:"reflect",emoji:"✍",label:"Prompt pattern library",action:"Start a 'Prompt Patterns' doc. Add: Chain-of-Thought template, Role + Constraint template, XML-structured output template.",resource:"Your notes / Google Doc",url:null}
-    ],
-    keyTerms:["Chain-of-Thought","Few-Shot","Zero-Shot","System Prompt","XML Tags","Output Formatting","Prompt Injection"],
-    summary:"Prompt engineering is how you make agents reliable. CoT makes them reason carefully. Few-shot examples set the format. XML structuring (for Claude) dramatically improves output quality.",
-    readyQuestion:"Rewrite this weak prompt into a strong agent-ready one: 'Answer customer questions about our product.'"
-  },
-  {
-    day:11, week:2,
-    title:"Function Calling — the bridge between LLMs and the world",
-    titleShort:"Function Calling",
-    objective:"Master function/tool calling. THE foundational skill for building agents that actually do things.",
-    tasks:[
-      {time:"0:00–0:45",mins:45,type:"watch",emoji:"▶",label:"Function calling explained + demo",action:"Watch the function calling tutorial. Trace: tool definition → LLM decision → tool execution → result returned.",resource:"YouTube: 'OpenAI Function Calling Tutorial — Build an AI Agent' (~25 min)",url:"https://www.youtube.com/results?search_query=OpenAI+function+calling+tutorial+AI+agent+autonomous"},
-      {time:"0:45–1:30",mins:45,type:"code",emoji:"💻",label:"Build your first tool",action:"Follow the Anthropic tool use quickstart. Define a `get_weather(city)` tool. Make the model call it. Print the result. Feed result back.",resource:"Anthropic Docs: Tool Use — Basic usage",url:"https://docs.anthropic.com/en/docs/build-with-claude/tool-use"},
-      {time:"1:30–2:00",mins:30,type:"code",emoji:"💻",label:"Build a 2-tool agent",action:"Add a second tool: `search_products(query)` returning mock data. Make the model choose between tools based on the question. This is a mini-agent!",resource:"Google Colab + your API key",url:"https://colab.research.google.com"}
-    ],
-    keyTerms:["Tool Definition","JSON Schema","Function Call","Tool Result","Tool Choice","Parallel Tool Use"],
-    summary:"Function calling = the LLM deciding to call an external function and telling you the arguments. You run the function. You feed the result back. That's the core of every agent.",
-    readyQuestion:"Show me the JSON schema for a tool called `send_email` that takes `to`, `subject`, and `body` as required parameters."
-  },
-  {
-    day:12, week:2,
-    title:"Week 2 Review + Phase 2 Mini-Test",
-    titleShort:"Week 2 Review",
-    objective:"Consolidate Python + APIs + Prompting + Function Calling. You now have all the ingredients for building agents.",
-    tasks:[
-      {time:"0:00–0:30",mins:30,type:"code",emoji:"💻",label:"Build from scratch — no tutorial",action:"Open a blank Colab. Without notes: (1) import Anthropic, (2) write a system prompt, (3) define one tool, (4) make a call. Fix errors as they come.",resource:"Google Colab — blank notebook",url:"https://colab.research.google.com"},
-      {time:"0:30–1:00",mins:30,type:"watch",emoji:"▶",label:"Finish the DeepLearning prompt course",action:"Complete the second half. Focus on the 'Chaining' and 'Checking Outputs' sections.",resource:"DeepLearning.AI: 'ChatGPT Prompt Engineering for Developers' — second half",url:"https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/"},
-      {time:"1:00–2:00",mins:60,type:"reflect",emoji:"✍",label:"Week 2 knowledge test",action:"Come back to Claude and say 'Week 2 test, ready.' I'll quiz you on 10 questions covering Python basics, API calls, prompt engineering, and function calling. Aim for 8/10 before moving on.",resource:"Claude.ai — paste your answers for grading",url:"https://claude.ai"}
-    ],
-    keyTerms:["API Call","Tool Schema","CoT Prompting","System Prompt Design","Tool Loop"],
-    summary:"Phase 2 done. You can call LLM APIs, write effective prompts, and define tools. Everything that follows is building on these fundamentals.",
-    readyQuestion:"Ready for your Phase 2 flashcard set? Come back to Claude and say 'Phase 2 flashcards, ready.'",
-    isReview:true
+async function dbLoad(userKey) {
+  const r = await fetch(`${SB_URL}/rest/v1/progress?user_key=eq.${encodeURIComponent(userKey)}&select=item_key,value`, { headers: HEADERS });
+  if (!r.ok) throw new Error(r.status);
+  const rows = await r.json();
+  const out = {};
+  rows.forEach(row => { out[row.item_key] = row.value; });
+  return out;
+}
+
+async function dbSave(userKey, itemKey, value) {
+  const r = await fetch(`${SB_URL}/rest/v1/progress`, {
+    method: 'POST', headers: HEADERS,
+    body: JSON.stringify({ user_key: userKey, item_key: itemKey, value, updated_at: new Date().toISOString() })
+  });
+  if (!r.ok) throw new Error(r.status);
+}
+
+function setSyncStatus(s) {
+  const el = document.getElementById('syncStatus');
+  if (!el) return;
+  el.className = s;
+  el.querySelector('.sync-label').textContent = s === 'syncing' ? 'SYNCING…' : s === 'synced' ? 'SYNCED' : 'SYNC ERROR';
+}
+
+let userKey = '', state = {}, currentDay = 1;
+
+async function handleLogin() {
+  const input = document.getElementById('keyInput');
+  const btn   = document.getElementById('loginBtn');
+  const err   = document.getElementById('loginError');
+  const key   = input.value.trim();
+  if (!key) { input.focus(); return; }
+  btn.disabled = true; btn.textContent = 'CONNECTING…'; err.style.display = 'none';
+  try {
+    state = await dbLoad(key);
+    userKey = key;
+    currentDay = parseInt(state['nav_day'] || '1') || 1;
+    localStorage.setItem('agenticPlan_key', key);
+    document.getElementById('userKeyDisplay').textContent = key;
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    render();
+  } catch(e) {
+    err.style.display = 'block';
+    btn.disabled = false; btn.textContent = 'LOAD MY PROGRESS →';
   }
+}
+
+document.getElementById('keyInput').addEventListener('keydown', e => { if (e.key==='Enter') handleLogin(); });
+
+function handleLogout() {
+  localStorage.removeItem('agenticPlan_key');
+  userKey = ''; state = {}; currentDay = 1;
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('keyInput').value = '';
+  document.getElementById('loginBtn').disabled = false;
+  document.getElementById('loginBtn').textContent = 'LOAD MY PROGRESS →';
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('agenticPlan_key');
+  if (saved) { document.getElementById('keyInput').value = saved; handleLogin(); }
+});
+
+async function persist(itemKey, value) {
+  setSyncStatus('syncing');
+  try { await dbSave(userKey, itemKey, value); setSyncStatus('synced'); }
+  catch(e) { setSyncStatus('sync-error'); }
+}
+
+async function toggleTask(dayNum, idx) {
+  const k = `task-${dayNum}-${idx}`;
+  state[k] = !state[k];
+  render();
+  await persist(k, !!state[k]);
+}
+
+async function toggleDay(dayNum) {
+  const k = `day-${dayNum}`;
+  state[k] = !state[k];
+  render();
+  await persist(k, !!state[k]);
+}
+
+async function selectDay(n) {
+  currentDay = n;
+  render();
+  await persist('nav_day', true);
+  await dbSave(userKey, 'nav_day', true).catch(()=>{});
+  // store actual day number encoded in a dedicated key
+  // We'll just save it as a boolean under a key that encodes the day number
+  await dbSave(userKey, `nav_current_${n}`, true).catch(()=>{});
+  if (window.innerWidth < 680) document.getElementById('mainPanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── Data ──
+const TC = {watch:'#F472B6',read:'#34D399',code:'#00E5FF',reflect:'#FBBF24'};
+const TL = {watch:'WATCH',read:'READ',code:'CODE',reflect:'REFLECT'};
+
+const DAYS = [
+  {day:1,week:1,short:'What is Agentic AI?',title:"What is AI — and why does 'agentic' change everything?",obj:"Build a clear mental model: traditional AI vs. agentic AI. Understand the paradigm shift.",tasks:[{t:'0:00–0:15',m:15,type:'read',e:'📄',l:'Orient yourself',a:"Read this page top to bottom, slowly. No notes yet — just absorb the framing.",r:'Anthropic: What is Claude?',url:'https://docs.anthropic.com/en/docs/intro-to-claude'},{t:'0:15–1:00',m:45,type:'watch',e:'▶',l:'Core explainer',a:"Watch in full. Pause when they show diagrams. Take 3–5 bullet notes on what makes agentic AI different.",r:"IBM Technology — 'What is Agentic AI?' (YouTube ~10 min) + 'AI Agents Explained' (~20 min)",url:'https://www.youtube.com/results?search_query=IBM+Technology+what+is+agentic+AI'},{t:'1:00–1:30',m:30,type:'read',e:'📄',l:'The paradigm shift',a:"Read sections 1 and 2 only. Focus on: what problems agentic AI solves that chatbots can't.",r:"Anthropic: 'Building Effective Agents' — Introduction",url:'https://www.anthropic.com/research/building-effective-agents'},{t:'1:30–2:00',m:30,type:'reflect',e:'✍',l:'Consolidate — your own words',a:"Write 5 sentences: (1) What is an AI agent? (2) How is it different from ChatGPT? (3) Name one thing it could do for YOUR business.",r:'Your notes — pen & paper or a doc',url:null}],terms:['AI Agent','Autonomy','LLM','Prompt','Agentic vs. Reactive AI'],insight:'Traditional AI: you ask → it answers. Agentic AI: you give a goal → it figures out the steps, takes actions, and loops until done. The key leap is autonomy.',rq:"Can you explain to a 10-year-old why an AI agent is more like a contractor than a calculator?"},
+  {day:2,week:1,short:'4 Core Agent Parts',title:"The anatomy of an AI agent — its 4 core parts",obj:"Learn the building blocks: Brain, Tools, Memory, Planning Loop. This is the architecture you'll build later.",tasks:[{t:'0:00–0:45',m:45,type:'watch',e:'▶',l:'Agent architecture deep dive',a:'Watch the first 45 minutes. Draw a diagram on paper of the 4 components as the video explains them.',r:"Edureka: 'Agentic AI Full Course' — first 45 min (YouTube, free)",url:'https://www.youtube.com/results?search_query=Agentic+AI+Full+Course+Edureka+2025'},{t:'0:45–1:15',m:30,type:'read',e:'📄',l:"LangChain's definition of agents",a:"Read the 'What are AI Agents?' page fully. Focus on the table comparing agent types.",r:'LangChain Docs: Concepts — Agents',url:'https://python.langchain.com/docs/concepts/agents/'},{t:'1:15–1:45',m:30,type:'watch',e:'▶',l:'Tools & Memory explained',a:"Watch focused on how tools and memory work. Note any terms you don't recognise — that's expected.",r:"YouTube: 'AI Agent Memory Explained' or 'How AI Agents Use Tools'",url:'https://www.youtube.com/results?search_query=AI+agent+memory+and+tools+explained+2024'},{t:'1:45–2:00',m:15,type:'reflect',e:'✍',l:'Label your diagram',a:'Label: LLM Brain, Tool Layer, Memory Types, Planning Loop. Write one real business example next to each part.',r:'Your notes',url:null}],terms:['LLM (Brain)','Tool Use','Short-term Memory','Long-term Memory','Planning','Observation'],insight:'An agent = LLM brain + tools it can call + memory to remember + a loop that keeps going until the goal is met. Every agent you build has these 4 parts.',rq:'If you were building a customer support agent, what would each of the 4 components do specifically?'},
+  {day:3,week:1,short:'The ReAct Loop',title:"The ReAct Loop — how agents actually think and act",obj:'Deeply understand Reason → Act → Observe → Reason. This is the heartbeat of every agent.',tasks:[{t:'0:00–0:30',m:30,type:'read',e:'📄',l:'ReAct — plain English',a:'Read or watch an explainer. Trace through the example step-by-step with a pencil.',r:"YouTube: 'ReAct Prompting AI Agents Explained'",url:'https://www.youtube.com/results?search_query=ReAct+prompting+AI+agents+explained'},{t:'0:30–1:15',m:45,type:'watch',e:'▶',l:'See a ReAct agent in action',a:'Watch closely. Pause and write down each Thought / Action / Observation the agent outputs. Notice how it loops.',r:"YouTube: 'LangChain ReAct Agent Tutorial' or 'ReAct Agent from Scratch'",url:'https://www.youtube.com/results?search_query=LangChain+ReAct+agent+tutorial+from+scratch'},{t:'1:15–1:45',m:30,type:'read',e:'📄',l:'Anthropic on agent loops',a:"Read the 'Agentic Frameworks' section — pay attention to when loops are safe vs. risky.",r:"Anthropic: 'Building Effective Agents' — Agentic Frameworks section",url:'https://www.anthropic.com/research/building-effective-agents'},{t:'1:45–2:00',m:15,type:'reflect',e:'✍',l:'Trace a loop yourself',a:"Task: 'Book me a flight to Rome.' Write out 4 ReAct steps: Thought / Action / Observation / Thought…",r:'Your notes',url:null}],terms:['ReAct','Thought','Action','Observation','Agent Loop','Tool Call','Stopping Condition'],insight:"ReAct = the agent's internal monologue. It thinks about what to do, does it, sees what happened, and thinks again. This loop repeats until done or stuck.",rq:"Walk me through 3 ReAct steps an agent would take to answer: 'What is the current stock price of Apple, and is it higher than last month?'"},
+  {day:4,week:1,short:'Single vs. Multi-Agent',title:"Single vs. Multi-Agent systems",obj:'Understand when one agent is enough and when you need a team. This shapes every architecture decision.',tasks:[{t:'0:00–0:45',m:45,type:'watch',e:'▶',l:'Multi-agent systems explained',a:'Watch. Notice the roles: Orchestrator, Subagent, Specialist. Draw a diagram of the relationships.',r:"YouTube: 'Multi Agent System in AI' — Simplilearn",url:'https://www.youtube.com/results?search_query=Multi+Agent+System+AI+Simplilearn+2024'},{t:'0:45–1:15',m:30,type:'read',e:'📄',l:'When to use multi-agent',a:'Read the Anthropic guide multi-agent section. List: 3 cases where one agent is better, 3 where multi-agent wins.',r:"Anthropic: 'Building Effective Agents' — Multi-agent section",url:'https://www.anthropic.com/research/building-effective-agents'},{t:'1:15–1:45',m:30,type:'watch',e:'▶',l:'CrewAI intro — multi-agent in practice',a:"Just watch — don't code yet. Notice how agents have roles, goals, and backstories.",r:"YouTube: 'CrewAI Tutorial for Beginners'",url:'https://www.youtube.com/results?search_query=CrewAI+tutorial+beginners+2024+multi+agent'},{t:'1:45–2:00',m:15,type:'reflect',e:'✍',l:'Design a mini multi-agent team',a:'For one business idea: define 3 agents with Name, Role, Goal. What tools would each need?',r:'Your notes',url:null}],terms:['Orchestrator Agent','Subagent','Specialist Agent','Agent Network','Task Decomposition','Parallelization'],insight:'One agent = simpler, cheaper, faster. Multi-agent = parallelism, specialization, checks-and-balances. Use multi-agent when tasks are too long or complex for one context window.',rq:'You want an agent to write a market research report. Would you use 1 agent or multiple? Why? What roles would you assign?'},
+  {day:5,week:1,short:'Tools, Memory & RAG',title:"Tools, Memory & RAG — how agents interact with the world",obj:'Understand the 3 ways agents access external knowledge and take real-world actions.',tasks:[{t:'0:00–0:40',m:40,type:'watch',e:'▶',l:'RAG explained',a:'Watch fully. Sketch the flow: Document → Chunks → Embeddings → Vector DB → Retrieval.',r:"YouTube: 'Retrieval Augmented Generation (RAG) Explained' — IBM Technology",url:'https://www.youtube.com/results?search_query=RAG+retrieval+augmented+generation+explained+IBM'},{t:'0:40–1:10',m:30,type:'watch',e:'▶',l:'Tool types — APIs, code, browsers',a:'Focus on the taxonomy: web search, calculators, email APIs, database queries, code interpreters. List 5 tools your agent would need.',r:"YouTube: 'LangChain Tools and Toolkits Explained'",url:'https://www.youtube.com/results?search_query=LangChain+tools+toolkits+explained+agent'},{t:'1:10–1:40',m:30,type:'read',e:'📄',l:'Anthropic on tool use',a:'Read the tool use docs. Focus on: how you define a tool, what info the model needs to use it.',r:'Anthropic Docs: Tool Use overview',url:'https://docs.anthropic.com/en/docs/build-with-claude/tool-use'},{t:'1:40–2:00',m:20,type:'reflect',e:'✍',l:'Tool inventory for YOUR agent',a:'Pick your best business idea. List: tools it needs, RAG documents, memory to persist between sessions.',r:'Your notes',url:null}],terms:['RAG','Vector Database','Embeddings','Tool Definition','Function Calling','Knowledge Base','Context Window'],insight:'Agents reach beyond their training via: tools (take actions), RAG (retrieve business knowledge), memory (remember past interactions). These three make agents genuinely useful in business.',rq:"Explain RAG to me like I'm a business owner, not a developer. Why does it matter for a customer support agent?"},
+  {day:6,week:1,short:'Week 1 Review',title:"Week 1 Review + Business Application Workshop",obj:'Consolidate all 5 concepts. Map them to your actual business ideas. Prepare for your knowledge test.',tasks:[{t:'0:00–0:30',m:30,type:'reflect',e:'✍',l:'The Big Picture Diagram',a:'Draw from memory: LLM, ReAct Loop, Tools, RAG pipeline, Memory, Orchestrator, Subagents. Closed notes first.',r:'Paper + pen',url:null},{t:'0:30–1:00',m:30,type:'watch',e:'▶',l:'Industry applications',a:'Watch to see how companies deploy agents. Note which use cases are closest to your business ideas.',r:"YouTube: 'AI Agents in Business 2025 — Real Use Cases'",url:'https://www.youtube.com/results?search_query=AI+agents+business+use+cases+2025+enterprise'},{t:'1:00–1:30',m:30,type:'read',e:'📄',l:'Agentic design patterns overview',a:'Read the 4 patterns: Reflection, Tool Use, Planning, Multi-Agent. Match each to a real business scenario.',r:"Anthropic: 'Building Effective Agents' — Design Patterns section",url:'https://www.anthropic.com/research/building-effective-agents'},{t:'1:30–2:00',m:30,type:'reflect',e:'✍',l:'YOUR agent blueprint',a:'Write a 1-page agent design brief for your #1 business idea. What does it do? ReAct steps? Tools? RAG data? Single or multi-agent?',r:"Your notes — this becomes the spec for what you'll build",url:null}],terms:['Agent Architecture','Design Patterns','Reflection','Planning','Business ROI','Agent Specification'],insight:'Week 1 complete. You now understand what agentic AI is, how it thinks (ReAct), what it is made of (4 components), how it accesses knowledge (RAG + tools), and when to use multi-agent.',rq:"You're ready for the Week 1 knowledge test — 10 questions covering Days 1–5. Come back to Claude and say 'Week 1 test, ready.'",isReview:true},
+  {day:7,week:1,short:'Rest Day',title:"REST DAY — Spaced Repetition",obj:'Let the knowledge consolidate. Light review only.',tasks:[{t:'0:00–0:30',m:30,type:'reflect',e:'✍',l:'Flashcard review (optional)',a:"Re-read your week's notes. Test yourself on key terms without looking. This is where long-term retention happens.",r:'Your notes from Days 1–6',url:null},{t:'0:30–0:45',m:15,type:'watch',e:'▶',l:'Something inspirational',a:'Watch one demo of a real AI agent solving a real business problem. No studying — just inspiration.',r:"YouTube: search 'AI agent demo 2025'",url:'https://www.youtube.com/results?search_query=AI+agent+demo+business+2025'}],terms:[],insight:"Rest day. Your brain is consolidating. Don't fight it.",rq:null,isRest:true},
+  {day:8,week:2,short:'Python Essentials',title:"Python for AI — the essentials only",obj:"Get functional in Python in one day. Focus on the 20% you'll actually use for agents.",tasks:[{t:'0:00–0:45',m:45,type:'watch',e:'▶',l:'Python crash course — AI focus',a:'Watch ONLY: variables, functions, lists, dicts, loops, importing libraries. Skip web dev sections.',r:"YouTube: 'Python for Beginners — Full Course' (freeCodeCamp) — first 45 min",url:'https://www.youtube.com/results?search_query=Python+for+beginners+freeCodeCamp+full+course'},{t:'0:45–1:30',m:45,type:'code',e:'💻',l:'Code along in Google Colab',a:"Open Google Colab (free, no install). Type out (don't copy-paste) the examples. Write a function that reverses a string.",r:'Google Colab: colab.research.google.com',url:'https://colab.research.google.com'},{t:'1:30–2:00',m:30,type:'code',e:'💻',l:'JSON — the language of agents',a:'Learn json.loads() and json.dumps(). Write a dict of an agent response and pretty-print it.',r:'W3Schools: Python JSON tutorial',url:'https://www.w3schools.com/python/python_json.asp'}],terms:['Variable','Function','Dictionary','List','Import','JSON','String'],insight:"You don't need to master Python — you need to read it, modify it, and run it. Focus on functions and dicts; that's 80% of what you'll do in agent code.",rq:"Can you write a Python function called `greet_agent` that takes a name and returns 'Hello, [name]! Ready to agent.'?"},
+  {day:9,week:2,short:'First API Call',title:"Your first LLM API call",obj:"Make a real API call to Claude or GPT-4. See the raw machinery of every agent.",tasks:[{t:'0:00–0:20',m:20,type:'read',e:'📄',l:'Get your API key',a:'Sign up for Anthropic Console or OpenAI platform. Get an API key. Set a $5 spending limit — you will spend ~$0.10 today.',r:'console.anthropic.com or platform.openai.com',url:'https://console.anthropic.com'},{t:'0:20–1:00',m:40,type:'code',e:'💻',l:'First API call',a:'Follow the quickstart exactly. Then modify: change the system prompt to make the AI respond like a pirate. Then request JSON format.',r:'Anthropic Quickstart: docs.anthropic.com/en/docs/quickstart',url:'https://docs.anthropic.com/en/docs/quickstart'},{t:'1:00–1:30',m:30,type:'code',e:'💻',l:'Understand the message structure',a:'Experiment: (1) change temperature, (2) add a 2-turn conversation history, (3) set max_tokens to 50 and see it cut off.',r:'Anthropic API Reference: Messages',url:'https://docs.anthropic.com/en/api/messages'},{t:'1:30–2:00',m:30,type:'reflect',e:'✍',l:'Make it business-relevant',a:'Write a system prompt for a customer support agent. Call the API with 3 different customer questions. Evaluate quality.',r:'Google Colab',url:'https://colab.research.google.com'}],terms:['API Key','System Prompt','User Message','Temperature','Max Tokens','Response Object','Messages Array'],insight:'You just communicated directly with an LLM. No ChatGPT wrapper — raw API. The system prompt is where you define your agent personality, role, and constraints.',rq:'What does `temperature=0` vs `temperature=1` do to LLM outputs? When would you use each for an agent?'},
+  {day:10,week:2,short:'Prompt Engineering',title:"Prompt Engineering for agents",obj:"Learn the techniques that make agents reliable, not random. The highest-leverage skill in agent development.",tasks:[{t:'0:00–0:45',m:45,type:'watch',e:'▶',l:'Prompt engineering fundamentals',a:'Watch this free DeepLearning course. Do the exercises in Colab. Focus on: chain-of-thought, few-shot examples, output formatting.',r:"DeepLearning.AI: 'ChatGPT Prompt Engineering for Developers' (free, first half)",url:'https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/'},{t:'0:45–1:15',m:30,type:'read',e:'📄',l:'Claude-specific prompt techniques',a:'Read the XML structuring section. Claude responds significantly better to XML tags. Practice rewriting a prompt with XML structure.',r:'Anthropic: Prompt Engineering Overview',url:'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview'},{t:'1:15–1:45',m:30,type:'code',e:'💻',l:'Build a chain-of-thought prompt',a:'In Colab: write a prompt that makes the LLM show its reasoning step-by-step. Compare output with and without CoT instruction.',r:'Google Colab + Anthropic API',url:'https://colab.research.google.com'},{t:'1:45–2:00',m:15,type:'reflect',e:'✍',l:'Prompt pattern library',a:"Start a 'Prompt Patterns' doc. Add: Chain-of-Thought template, Role + Constraint template, XML-structured output template.",r:'Your notes / Google Doc',url:null}],terms:['Chain-of-Thought','Few-Shot','Zero-Shot','System Prompt','XML Tags','Output Formatting','Prompt Injection'],insight:'Prompt engineering is how you make agents reliable. CoT makes them reason carefully. Few-shot examples set the format. XML structuring (for Claude) dramatically improves output quality.',rq:"Rewrite this weak prompt into a strong agent-ready one: 'Answer customer questions about our product.'"},
+  {day:11,week:2,short:'Function Calling',title:"Function Calling — the bridge between LLMs and the world",obj:"Master function/tool calling. THE foundational skill for building agents that actually do things.",tasks:[{t:'0:00–0:45',m:45,type:'watch',e:'▶',l:'Function calling explained + demo',a:'Watch the function calling tutorial. Trace: tool definition → LLM decision → tool execution → result returned.',r:"YouTube: 'OpenAI Function Calling Tutorial — Build an AI Agent' (~25 min)",url:'https://www.youtube.com/results?search_query=OpenAI+function+calling+tutorial+AI+agent+autonomous'},{t:'0:45–1:30',m:45,type:'code',e:'💻',l:'Build your first tool',a:'Follow the Anthropic tool use quickstart. Define a get_weather(city) tool. Make the model call it. Print the result. Feed result back.',r:'Anthropic Docs: Tool Use — Basic usage',url:'https://docs.anthropic.com/en/docs/build-with-claude/tool-use'},{t:'1:30–2:00',m:30,type:'code',e:'💻',l:'Build a 2-tool agent',a:'Add a second tool: search_products(query) returning mock data. Make the model choose between tools. This is a mini-agent!',r:'Google Colab + your API key',url:'https://colab.research.google.com'}],terms:['Tool Definition','JSON Schema','Function Call','Tool Result','Tool Choice','Parallel Tool Use'],insight:'Function calling = the LLM deciding to call an external function and telling you the arguments. You run the function. You feed the result back. That is the core of every agent.',rq:'Show me the JSON schema for a tool called `send_email` that takes `to`, `subject`, and `body` as required parameters.'},
+  {day:12,week:2,short:'Week 2 Review',title:"Week 2 Review + Phase 2 Mini-Test",obj:'Consolidate Python + APIs + Prompting + Function Calling. You now have all the ingredients for building agents.',tasks:[{t:'0:00–0:30',m:30,type:'code',e:'💻',l:'Build from scratch — no tutorial',a:'Open a blank Colab. Without notes: (1) import Anthropic, (2) write a system prompt, (3) define one tool, (4) make a call. Fix errors as they come.',r:'Google Colab — blank notebook',url:'https://colab.research.google.com'},{t:'0:30–1:00',m:30,type:'watch',e:'▶',l:'Finish the DeepLearning prompt course',a:"Complete the second half. Focus on the 'Chaining' and 'Checking Outputs' sections.",r:"DeepLearning.AI: 'ChatGPT Prompt Engineering for Developers' — second half",url:'https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/'},{t:'1:00–2:00',m:60,type:'reflect',e:'✍',l:'Week 2 knowledge test',a:"Come back to Claude and say 'Week 2 test, ready.' I'll quiz you on 10 questions. Aim for 8/10 before moving on.",r:'Claude.ai — paste your answers for grading',url:'https://claude.ai'}],terms:['API Call','Tool Schema','CoT Prompting','System Prompt Design','Tool Loop'],insight:'Phase 2 done. You can call LLM APIs, write effective prompts, and define tools. Everything that follows is building on these fundamentals.',rq:"Ready for your Phase 2 flashcard set? Come back to Claude and say 'Phase 2 flashcards, ready.'",isReview:true}
 ];
 
-// ── State (persisted to localStorage) ──
-function loadState() {
-  try {
-    const raw = localStorage.getItem('agenticPlan_v1');
-    return raw ? JSON.parse(raw) : { tasks:{}, days:{}, currentDay:1 };
-  } catch(e) { return { tasks:{}, days:{}, currentDay:1 }; }
-}
-function saveState(s) {
-  try { localStorage.setItem('agenticPlan_v1', JSON.stringify(s)); } catch(e){}
-}
+function dayPct(n){const d=DAYS.find(x=>x.day===n);if(!d)return{done:0,total:0};const done=d.tasks.filter((_,i)=>state[`task-${n}-${i}`]).length;return{done,total:d.tasks.length};}
+function overall(){let d=0,t=0;DAYS.forEach(d2=>{d2.tasks.forEach((_,i)=>{t++;if(state[`task-${d2.day}-${i}`])d++;});});return t?Math.round(d/t*100):0;}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
-let state = loadState();
-let currentDay = state.currentDay || 1;
-
-function toggleTask(dayNum, taskIdx) {
-  const key = `${dayNum}-${taskIdx}`;
-  state.tasks[key] = !state.tasks[key];
-  saveState(state);
-  render();
-}
-function toggleDay(dayNum) {
-  state.days[dayNum] = !state.days[dayNum];
-  saveState(state);
-  render();
-}
-function selectDay(dayNum) {
-  currentDay = dayNum;
-  state.currentDay = dayNum;
-  saveState(state);
-  render();
-  // scroll main panel into view on mobile
-  if (window.innerWidth < 680) {
-    document.getElementById('mainPanel').scrollIntoView({behavior:'smooth', block:'start'});
-  }
-}
-
-function dayProgress(dayNum) {
-  const d = days.find(x => x.day === dayNum);
-  if (!d) return {done:0, total:0};
-  const done = d.tasks.filter((_,i) => state.tasks[`${dayNum}-${i}`]).length;
-  return {done, total:d.tasks.length};
-}
-
-function overallProgress() {
-  let done = 0, total = 0;
-  days.forEach(d => {
-    d.tasks.forEach((_,i) => {
-      total++;
-      if (state.tasks[`${d.day}-${i}`]) done++;
-    });
-  });
-  return total ? Math.round((done/total)*100) : 0;
-}
-
-// ── Render sidebar ──
-function renderSidebar() {
-  const week1 = days.filter(d => d.week === 1);
-  const week2 = days.filter(d => d.week === 2);
-
-  let html = '';
-  function renderGroup(group, weekNum) {
-    const label = weekNum === 1
-      ? '<div class="week-label">WEEK 1 · CONCEPTS</div>'
-      : '<div class="week-label w2">WEEK 2 · TECHNICAL</div>';
-    let btns = group.map(d => {
-      const {done, total} = dayProgress(d.day);
-      const pct = total ? (done/total)*100 : 0;
-      const isActive = d.day === currentDay;
-      const activeClass = isActive ? (weekNum===1 ? 'active-w1' : 'active-w2') : '';
-      const checkMark = state.days[d.day] ? '<span class="day-check">✓</span>' : '';
-      const progress = pct > 0 ? `<div class="progress-bar"><div class="progress-fill ${weekNum===1?'w1':'w2'}" style="width:${pct}%"></div></div>` : '';
-      const tag = d.isRest ? '·REST' : d.isReview ? '·REVIEW' : '';
-      return `<button class="day-btn ${activeClass}" onclick="selectDay(${d.day})">
-        <div class="day-btn-top">
-          <span class="day-num">DAY ${d.day}${tag}</span>
-          ${checkMark}
-        </div>
-        <div class="day-title-short">${d.titleShort}</div>
-        ${progress}
-      </button>`;
+function renderSidebar(){
+  const w1=DAYS.filter(d=>d.week===1),w2=DAYS.filter(d=>d.week===2);
+  function grp(arr,wn){
+    const lbl=wn===1?'<div class="week-label">WEEK 1 · CONCEPTS</div>':'<div class="week-label w2">WEEK 2 · TECHNICAL</div>';
+    const btns=arr.map(d=>{
+      const {done,total}=dayPct(d.day),pct=total?done/total*100:0;
+      const ac=d.day===currentDay?(wn===1?'aw1':'aw2'):'';
+      const tag=d.isRest?'·REST':d.isReview?'·REVIEW':'';
+      const chk=state[`day-${d.day}`]?'<span class="day-check">✓</span>':'';
+      const bar=pct>0?`<div class="pb"><div class="pf ${wn===1?'w1':'w2'}" style="width:${pct}%"></div></div>`:'';
+      return `<button class="day-btn ${ac}" onclick="selectDay(${d.day})"><div class="day-btn-top"><span class="day-num">DAY ${d.day}${tag}</span>${chk}</div><div class="day-short">${esc(d.short)}</div>${bar}</button>`;
     }).join('');
-    return `<div class="week-group">${label}${btns}</div>`;
+    return `<div class="week-group">${lbl}${btns}</div>`;
   }
-  html += renderGroup(week1, 1);
-  html += renderGroup(week2, 2);
-  document.getElementById('sidebar').innerHTML = html;
+  document.getElementById('sidebar').innerHTML=grp(w1,1)+grp(w2,2);
 }
 
-// ── Render main panel ──
-function renderMain() {
-  const d = days.find(x => x.day === currentDay);
-  if (!d) return;
-  const totalMins = d.tasks.reduce((s,t) => s+t.mins, 0);
-  const isDone = state.days[d.day];
-  const weekColor = d.week === 1 ? PHASE_COLOR : ACCENT;
-  const metaClass = d.week === 1 ? '' : 'w2';
-
-  // Day header
-  let html = `
-  <div class="card">
-    <div class="day-header-top">
-      <div>
-        <div class="day-meta ${metaClass}">WEEK ${d.week} · DAY ${d.day} · ${totalMins} MIN</div>
-        <div class="day-title">${d.title}</div>
-        <div class="day-goal"><span>Goal: </span>${d.objective}</div>
-      </div>
-      <button class="done-btn ${isDone?'done':''}" onclick="toggleDay(${d.day})">
-        ${isDone ? '✓ DONE' : 'MARK DONE'}
-      </button>
-    </div>
-  </div>`;
-
-  // Tasks
-  html += '<div class="tasks">';
-  d.tasks.forEach((task, i) => {
-    const key = `${d.day}-${i}`;
-    const checked = !!state.tasks[key];
-    const color = typeColors[task.type];
-    const borderLeft = `3px solid ${checked ? '#333' : color}`;
-    const linkHtml = task.url
-      ? `<a class="task-link" href="${task.url}" target="_blank" rel="noopener noreferrer" style="color:${color}">→ ${escHtml(task.resource)}</a>`
-      : `<span class="task-nolink">📝 ${escHtml(task.resource)}</span>`;
-    html += `
-    <div class="task-card ${checked?'checked':''}" style="border-left:${borderLeft}">
-      <button class="check-btn ${checked?'checked':''}" onclick="toggleTask(${d.day},${i})">${checked?'✓':''}</button>
-      <div class="task-body">
-        <div class="task-tags">
-          <span class="task-emoji">${task.emoji}</span>
-          <span class="type-badge" style="background:${color}22;color:${color}">${typeLabels[task.type]}</span>
-          <span class="task-time">${task.time}</span>
-          <span class="task-mins">${task.mins}min</span>
-        </div>
-        <div class="task-label">${escHtml(task.label)}</div>
-        <div class="task-action">${escHtml(task.action)}</div>
-        ${linkHtml}
-      </div>
-    </div>`;
+function renderMain(){
+  const d=DAYS.find(x=>x.day===currentDay);if(!d)return;
+  const totalM=d.tasks.reduce((s,t)=>s+t.m,0);
+  const isDone=!!state[`day-${d.day}`];
+  const mc=d.week===1?'':'w2';
+  let h=`<div class="card"><div class="dht"><div><div class="day-meta ${mc}">WEEK ${d.week} · DAY ${d.day} · ${totalM} MIN</div><div class="day-title">${esc(d.title)}</div><div class="day-goal"><span>Goal: </span>${esc(d.obj)}</div></div><button class="done-btn ${isDone?'done':''}" onclick="toggleDay(${d.day})">${isDone?'✓ DONE':'MARK DONE'}</button></div></div>`;
+  h+='<div class="tasks">';
+  d.tasks.forEach((task,i)=>{
+    const chk=!!state[`task-${d.day}-${i}`];
+    const col=TC[task.type];
+    const bl=`3px solid ${chk?'#333':col}`;
+    const lnk=task.url?`<a class="tlink" href="${esc(task.url)}" target="_blank" rel="noopener noreferrer" style="color:${col}">→ ${esc(task.r)}</a>`:`<span class="tnolink">📝 ${esc(task.r)}</span>`;
+    h+=`<div class="tc ${chk?'chk':''}" style="border-left:${bl}"><button class="chk-btn ${chk?'chk':''}" onclick="toggleTask(${d.day},${i})">${chk?'✓':''}</button><div class="tb"><div class="ttags"><span>${task.e}</span><span class="badge" style="background:${col}22;color:${col}">${TL[task.type]}</span><span class="ttime">${esc(task.t)}</span><span class="tmins">${task.m}min</span></div><div class="tlabel">${esc(task.l)}</div><div class="taction">${esc(task.a)}</div>${lnk}</div></div>`;
   });
-  html += '</div>';
-
-  // Key terms
-  if (d.keyTerms.length) {
-    html += `<div class="card">
-      <div class="terms-header">KEY TERMS TO KNOW</div>
-      <div class="terms-list">${d.keyTerms.map(t=>`<span class="term-tag">${escHtml(t)}</span>`).join('')}</div>
-    </div>`;
-  }
-
-  // Summary
-  html += `<div class="summary-card">
-    <div class="terms-header">TODAY'S CORE INSIGHT</div>
-    <p>${escHtml(d.summary)}</p>
-  </div>`;
-
-  // Ready check
-  if (d.readyQuestion) {
-    const isReview = d.isReview;
-    html += `<div class="ready-card ${isReview?'review':''}">
-      <div class="ready-label">${isReview ? '✓ READINESS CHECK' : '💬 CONFIRM BEFORE MOVING ON'}</div>
-      <p class="ready-q">${escHtml(d.readyQuestion)}</p>
-      <div class="ready-hint">→ When you can answer this confidently, go back to Claude and share your answer. You'll get your <span>flashcard set + knowledge test</span>.</div>
-    </div>`;
-  }
-
-  document.getElementById('mainPanel').innerHTML = html;
+  h+='</div>';
+  if(d.terms.length)h+=`<div class="card"><div class="th">KEY TERMS TO KNOW</div><div class="terms">${d.terms.map(t=>`<span class="term">${esc(t)}</span>`).join('')}</div></div>`;
+  h+=`<div class="insight"><div class="th">TODAY'S CORE INSIGHT</div><p>${esc(d.insight)}</p></div>`;
+  if(d.rq)h+=`<div class="ready ${d.isReview?'rev':''}"><div class="rlabel">${d.isReview?'✓ READINESS CHECK':'💬 CONFIRM BEFORE MOVING ON'}</div><p class="rq">${esc(d.rq)}</p><div class="rhint">→ When you can answer this, go back to Claude and share your answer. You'll get your <span>flashcard set + knowledge test</span>.</div></div>`;
+  document.getElementById('mainPanel').innerHTML=h;
 }
 
-// ── Render overall progress ──
-function renderProgress() {
-  const pct = overallProgress();
-  document.getElementById('overallFill').style.width = pct + '%';
-  document.getElementById('overallPct').textContent = pct + '%';
-}
-
-function render() {
-  renderSidebar();
-  renderMain();
-  renderProgress();
-}
-
-function escHtml(str) {
-  return String(str)
-    .replace(/&/g,'&amp;')
-    .replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;');
-}
-
-render();
+function renderProg(){const p=overall();document.getElementById('overallFill').style.width=p+'%';document.getElementById('overallPct').textContent=p+'%';}
+function render(){renderSidebar();renderMain();renderProg();}
 </script>
 </body>
 </html>
