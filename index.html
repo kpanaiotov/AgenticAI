@@ -138,7 +138,7 @@
     <h1>Your <em>Learning</em><br>Dashboard</h1>
     <p>Enter your personal key to load your progress.<br>Use the same key on every device to keep everything in sync.</p>
     <label class="login-label">YOUR PERSONAL KEY</label>
-    <input class="login-input" id="keyInput" type="password" placeholder="e.g.  yourname-2026" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <input class="login-input" id="keyInput" type="text" placeholder="e.g.  yourname-2026" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
     <button class="login-btn" id="loginBtn" onclick="handleLogin()">LOAD MY PROGRESS →</button>
     <div class="login-error" id="loginError">Could not connect — check your internet and try again.</div>
     <div class="login-hint">
@@ -214,7 +214,7 @@ function setSyncStatus(s) {
   const el = document.getElementById('syncStatus');
   if (!el) return;
   el.className = s;
-  el.querySelector('.sync-label').textContent = s === 'syncing' ? 'SYNCING…' : s === 'synced' ? 'SYNCED' : 'SYNC ERROR';
+  el.querySelector('.sync-label').Content = s === 'syncing' ? 'SYNCING…' : s === 'synced' ? 'SYNCED' : 'SYNC ERROR';
 }
 
 let userKey = '', state = {}, currentDay = 1;
@@ -225,13 +225,13 @@ async function handleLogin() {
   const err   = document.getElementById('loginError');
   const key   = input.value.trim();
   if (!key) { input.focus(); return; }
-  btn.disabled = true; btn.textContent = 'CONNECTING…'; err.style.display = 'none';
+  btn.disabled = true; btn.Content = 'CONNECTING…'; err.style.display = 'none';
   try {
     state = await dbLoad(key);
     userKey = key;
     currentDay = parseInt(state['nav_day'] || '1') || 1;
     localStorage.setItem('agenticPlan_key', key);
-    document.getElementById('userKeyDisplay').textContent = key;
+    document.getElementById('userKeyDisplay').Content = key;
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('app').style.display = 'block';
     render();
